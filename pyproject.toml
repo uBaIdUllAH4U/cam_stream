@@ -1,0 +1,12 @@
+[project]
+name = "cam-stream"
+version = "0.1.0"
+description = "Mobile camera stream sender"
+requires-python = ">=3.10"
+dependencies = [
+  "flet==1.1.4",
+]
+
+[tool.flet]
+org = "com.example"
+product = "Cam Stream Sender"
