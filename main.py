@@ -8,17 +8,19 @@ def main(page: ft.Page):
     page.padding = 0
 
     html_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "android_sender.html")
-    with open(html_path, "r", encoding="utf-8") as f:
-        html_content = f.read()
 
-    # Use WebView if available in your Flet build, or fall back to a clear message
-    if hasattr(ft, "WebView"):
-        webview = ft.WebView(
+    try:
+        import flet_webview as fw
+
+        webview = fw.WebView(
             url=f"file://{html_path}",
             expand=True,
         )
         page.add(webview)
-    else:
+    except ImportError:
+        with open(html_path, "r", encoding="utf-8") as f:
+            html_content = f.read()
+
         page.add(
             ft.SafeArea(
                 ft.Container(
@@ -27,10 +29,10 @@ def main(page: ft.Page):
                         [
                             ft.Text("Cam Stream Sender", size=22, weight=ft.FontWeight.BOLD, color="white"),
                             ft.Text(
-                                "Loaded android_sender.html successfully. Use a WebView-enabled Flet/Android build to render camera access.",
+                                "flet-webview is not installed yet, so this fallback screen is showing instead.",
                                 color="#94a3b8",
                             ),
-                            ft.Text(f"HTML size: {len(html_content)} bytes", color="#10b981"),
+                            ft.Text(f"Loaded android_sender.html ({len(html_content)} bytes)", color="#10b981"),
                         ]
                     ),
                 )
@@ -39,4 +41,4 @@ def main(page: ft.Page):
 
 
 if __name__ == "__main__":
-    ft.app(target=main)
+    ft.run(main)
