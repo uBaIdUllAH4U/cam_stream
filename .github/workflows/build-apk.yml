@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - uses: subiquity/setup-flutter@v2
+      - uses: subosito/flutter-action@v2
         with:
           channel: "stable"
 
